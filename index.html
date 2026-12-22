@@ -652,10 +652,14 @@ h1, h2, h3 { line-height: 1.1; }
 /* Visual panels */
 .audience-visual { position: relative; }
 
-/* Office desk illustration */
 .desk-scene {
   width: 100%; aspect-ratio: 4/3;
-  background: linear-gradient(160deg, var(--green-mid) 0%, var(--green-deep) 100%);
+  border-radius: var(--radius-lg);
+  position: relative; overflow: hidden;
+  box-shadow: var(--shadow-float);
+}
+.campus-scene {
+  width: 100%; aspect-ratio: 4/3;
   border-radius: var(--radius-lg);
   position: relative; overflow: hidden;
   box-shadow: var(--shadow-float);
@@ -750,14 +754,7 @@ h1, h2, h3 { line-height: 1.1; }
 .aud-macro-lbl { font-size: 0.75rem; color: rgba(247,242,228,0.65); }
 .audience-section.student .aud-macro-lbl { color: var(--text-muted-cream); }
 
-/* Student visual */
-.campus-scene {
-  width: 100%; aspect-ratio: 4/3;
-  background: linear-gradient(160deg, #1A3520 0%, #0D2010 100%);
-  border-radius: var(--radius-lg);
-  position: relative; overflow: hidden;
-  box-shadow: var(--shadow-float);
-}
+/* campus-scene now defined above with desk-scene */
 .campus-sky {
   position: absolute; top: 0; left: 0; right: 0; height: 55%;
   background: linear-gradient(180deg, #1a2f40 0%, #0d1a20 100%);
@@ -1691,21 +1688,8 @@ body:not(.student-mode) .hero-sub-student { display: none; }
         <a href="#plans" class="btn btn-terra">Build My Work Week →</a>
       </div>
       <div class="audience-visual reveal reveal-delay-2">
-        <div class="desk-scene">
-          <div class="campus-sky" style="background: linear-gradient(180deg, #1a2f1e 0%, #0d2010 100%);"></div>
-          <div class="desk-plant">
-            <div class="plant-pot"></div>
-            <div class="plant-stem"></div>
-            <div class="plant-leaf plant-leaf-1"></div>
-            <div class="plant-leaf plant-leaf-2"></div>
-            <div class="plant-leaf plant-leaf-3"></div>
-          </div>
-          <div class="desk-laptop">
-            <div class="desk-laptop-screen"></div>
-          </div>
-          <div class="desk-box"></div>
-          <div class="desk-mug"></div>
-          <div class="desk-surface"></div>
+        <div class="desk-scene" style="overflow:hidden;border-radius:var(--radius-lg);background:none;">
+          <img src="images/meal-chicken-greens.jpg" alt="NourishBox office lunch — chicken bento" style="width:100%;height:100%;object-fit:cover;display:block;filter:contrast(1.08) saturate(1.1) brightness(0.88);">
         </div>
         <div class="audience-float-card">
           <div class="audience-float-title">Focus Fuel Ratio</div>
@@ -1771,22 +1755,8 @@ body:not(.student-mode) .hero-sub-student { display: none; }
         <a href="#plans" class="btn btn-amber">Get Student Bundle →</a>
       </div>
       <div class="audience-visual reveal reveal-delay-2" style="direction:ltr;">
-        <div class="campus-scene">
-          <div class="campus-sky"></div>
-          <div class="campus-window">
-            <div class="campus-window-pane"></div>
-            <div class="campus-window-pane"></div>
-            <div class="campus-window-pane"></div>
-            <div class="campus-window-pane"></div>
-          </div>
-          <div class="campus-desk"></div>
-          <div class="campus-books">
-            <div class="campus-book cb1"></div>
-            <div class="campus-book cb2"></div>
-            <div class="campus-book cb3"></div>
-            <div class="campus-book cb4"></div>
-          </div>
-          <div class="campus-meal-box"></div>
+        <div class="campus-scene" style="overflow:hidden;border-radius:var(--radius-lg);background:none;">
+          <img src="images/meal-bento-rice.jpg" alt="NourishBox campus lunch — colourful rice bento" style="width:100%;height:100%;object-fit:cover;display:block;filter:contrast(1.08) saturate(1.1) brightness(0.88);">
         </div>
         <div class="student-badge">Student Verified · 15% off</div>
         <div class="audience-float-card" style="background:var(--cream-warm);bottom:-1rem;left:-1.5rem;">
@@ -1859,10 +1829,10 @@ body:not(.student-mode) .hero-sub-student { display: none; }
         </div>
       </div>
 
-      <!-- Card 2: Rice Bento Boxes -->
+      <!-- Card 2: Colourful Rice Bento -->
       <div class="meal-card reveal reveal-delay-1">
         <div class="meal-card-visual">
-          <img src="images/meal-rice-bento.jpg" alt="Japanese rice bento with meatballs, egg and vegetables" class="meal-photo">
+          <img src="images/meal-bento-rice.jpg" alt="Colourful rice bento boxes with sausage, egg and vegetables" class="meal-photo">
         </div>
         <div class="meal-card-body">
           <div class="meal-badge badge-brain">Brain Fuel</div>
@@ -1877,28 +1847,10 @@ body:not(.student-mode) .hero-sub-student { display: none; }
         </div>
       </div>
 
-      <!-- Card 3: Cute Bento -->
+      <!-- Card 3: Chicken & Greens (steel container) -->
       <div class="meal-card reveal reveal-delay-2">
         <div class="meal-card-visual">
-          <img src="images/meal-bento-rice.jpg" alt="Colourful bento with rice, sausage and fresh vegetables" class="meal-photo">
-        </div>
-        <div class="meal-card-body">
-          <div class="meal-badge badge-plant">Plant-Rich</div>
-          <div class="meal-name">Rainbow Bento Box</div>
-          <div class="meal-macros">
-            <div class="meal-macro"><div class="mm-val">440</div><div class="mm-lbl">kcal</div></div>
-            <div class="meal-macro"><div class="mm-val">28g</div><div class="mm-lbl">protein</div></div>
-            <div class="meal-macro"><div class="mm-val">58g</div><div class="mm-lbl">carbs</div></div>
-            <div class="meal-macro"><div class="mm-val">12g</div><div class="mm-lbl">fat</div></div>
-          </div>
-          <button class="meal-add">Add to this week →</button>
-        </div>
-      </div>
-
-      <!-- Card 4: Chicken & Greens -->
-      <div class="meal-card reveal reveal-delay-3">
-        <div class="meal-card-visual">
-          <img src="images/meal-chicken-greens.jpg" alt="Grilled chicken with stir-fried greens and mixed rice" class="meal-photo">
+          <img src="images/meal-rice-bento.jpg" alt="Grilled chicken with stir-fried greens and mixed grain rice" class="meal-photo">
         </div>
         <div class="meal-card-body">
           <div class="meal-badge badge-lowcal">Low-Cal</div>
@@ -1908,6 +1860,24 @@ body:not(.student-mode) .hero-sub-student { display: none; }
             <div class="meal-macro"><div class="mm-val">46g</div><div class="mm-lbl">protein</div></div>
             <div class="meal-macro"><div class="mm-val">28g</div><div class="mm-lbl">carbs</div></div>
             <div class="meal-macro"><div class="mm-val">10g</div><div class="mm-lbl">fat</div></div>
+          </div>
+          <button class="meal-add">Add to this week →</button>
+        </div>
+      </div>
+
+      <!-- Card 4: Chicken Thigh Bento -->
+      <div class="meal-card reveal reveal-delay-3">
+        <div class="meal-card-visual">
+          <img src="images/meal-chicken-greens.jpg" alt="Chicken thigh bento with egg roll and vegetables" class="meal-photo">
+        </div>
+        <div class="meal-card-body">
+          <div class="meal-badge badge-protein">High Protein</div>
+          <div class="meal-name">Chicken Thigh Bento</div>
+          <div class="meal-macros">
+            <div class="meal-macro"><div class="mm-val">430</div><div class="mm-lbl">kcal</div></div>
+            <div class="meal-macro"><div class="mm-val">44g</div><div class="mm-lbl">protein</div></div>
+            <div class="meal-macro"><div class="mm-val">32g</div><div class="mm-lbl">carbs</div></div>
+            <div class="meal-macro"><div class="mm-val">14g</div><div class="mm-lbl">fat</div></div>
           </div>
           <button class="meal-add">Add to this week →</button>
         </div>
